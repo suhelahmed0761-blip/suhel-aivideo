@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhel AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1020;color:white;
+ font-family:Arial,sans-serif;padding:20px
+}
+header{font-size:25px;font-weight:bold;color:#9b9cff}
+h1{font-size:30px;margin-top:35px}
+p{color:#aab3cc}
+.card{
+ background:#171f35;padding:20px;
+ border-radius:16px;margin-top:20px
+}
+label{display:block;margin:18px 0 8px}
+textarea,select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#0e1529;color:white;
+ border:1px solid #35405e;font-size:15px
+}
+textarea{height:120px;resize:vertical}
+button{
+ width:100%;padding:16px;margin-top:22px;
+ border:0;border-radius:10px;
+ background:#6659f5;color:white;
+ font-size:17px;font-weight:bold
+}
+#preview{width:100%;margin-top:15px;border-radius:10px}
+.small{font-size:12px;color:#9ba7c2}
+</style>
+</head>
+<body>
+<header>✨ SUHEL AI</header>
+<h1>AI Video Generator</h1>
+<p>Create your own AI videos with your imagination.</p>
+
+<div class="card">
+<label>Write your video prompt</label>
+<textarea id="prompt" placeholder="Describe your video here..."></textarea>
+
+<label>Video type</label>
+<select id="mode">
+<option>Text to Video</option>
+<option>Image to Video</option>
+</select>
+
+<label>Video duration</label>
+<select id="duration">
+<option value="30">30 Seconds</option>
+</select>
+
+<label>Video quality</label>
+<select id="quality">
+<option>HD 720p</option>
+<option>Full HD 1080p</option>
+</select>
+
+<label>Upload your photo (optional)</label>
+<input type="file" id="photo" accept="image/*">
+
+<img id="preview" style="display:none">
+
+<button onclick="generate()">Generate AI Video ✨</button>
+<p class="small" id="status">
+AI video engine connection is pending.
+</p>
+</div>
+
+<script>
+const photo=document.getElementById("photo");
+photo.addEventListener("change",function(){
+ if(this.files[0]){
+  const img=document.getElementById("preview");
+  img.src=URL.createObjectURL(this.files[0]);
+  img.style.display="block";
+ }
+});
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){
+  alert("Please write your video prompt first!");
+  return;
+ }
+ document.getElementById("status").innerText=
+ "Your design is ready. AI video engine needs to be connected next.";
+}
+</script>
+</body>
+</html>
